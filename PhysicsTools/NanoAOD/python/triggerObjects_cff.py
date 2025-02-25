@@ -136,37 +136,37 @@ triggerObjectTable = triggerObjectTableProducer.clone(
             l2seed = cms.string("type(84) && coll('hltL2TauJetsL1IsoTauSeeded')"),  l2deltaR = cms.double(0.3),
             skipObjectsNotPassingQualityBits = cms.bool(True),
             qualityBits = cms.VPSet(
-                mksel("filter('*Loose*')","Loose"), # 0
-                mksel("filter('*Medium*')","Medium"), # 1
-                mksel("filter('*Tight*')","Tight"), # 2
-                mksel("filter('*DeepTau*')","DeepTau no spec WP"), #3
-                mksel("filter('*PNetTauhTag*')","PNet no specified WP"), # 4
-                mksel("filter('*ChargedIso*')","ChargedIso"), # 5
-                mksel("filter('*Dxy*')","Dxy"), # 6
-                mksel("filter('*ETau*')","e-tau inside filter"), # 7
-                mksel("filter('*MuTau*')","mu-tau inside filter"), # 8
-                mksel(["hltSelectedPFTau180*SingleTauWPDeepTauL1HLTMatched","hltSinglePFJet130PNetTauhTag*WPL2SingleTau"],"Single Tau"), # 9
-                mksel(["hltHpsDoublePFTau20*DeepTauDitauWPAgainstMuon","hltDoublePFJets20PNetTauhTagL2*DoubleTau*"],"VBF DiTau"), # 10
-                mksel(["hlt*DoublePFTau*L1HLTMatched","hltDoublePFJets30PNetTauhTag*WPL2DoubleTau"],"di-tau"), # 11
-                mksel(["hltHpsOverlapFilterIsoEle*WPTightGsf*PFTau*","hltSinglePFJets30PNetTauhTag*WPMatchETauL1"],"e-tau"), # 12
-                mksel(["hltHpsOverlapFilterIsoMu*PFTau*","hltSinglePFJets27PNetTauhTag*WPMatchMuTauL1"],"mu-tau"), # 13
-                mksel(["hltHpsOverlapFilterDeepTauDoublePFTau*PFJet*","hltDoublePFJets26PNetTauhTagL2DoubleTau*Jet*"],"di-tau + PFJet"), # 14
-                mksel("filter('hltHpsOverlapFilterDisplacedEle*DisplPFTau*')","e-tau displaced"), # 15
-                mksel("filter('hltHpsOverlapFilterDisplacedMu*DisplPFTau*')","mu-tau displaced"), # 16
-                mksel("filter('hlt*Double*ChargedIsoDisplPFTau*')","di-tau displaced"), # 17
-                mksel("filter('*Monitoring')","Monitoring"), # 18
-                mksel(["*MonitoringForVBFIsoTau","hltSinglePFJet45PNetTauhTagL2*VBFIsoTauMonitoring*"],"VBF SingleTau Monitoring"), # 19
-                mksel(["hltHpsOverlapFilter*DeepTauPFTau*30Monitoring*","hltSinglePFJet26PNetTauhTag*L2Mu18TauYY*"],"DiTau+Jet Monitoring"), # 20
-                mksel("filter('hltHpsOverlapFilterIsoMu*MediumChargedIsoDisplTau*')","Monitoring muTau displaced"), # 21
-                mksel("filter('*OneProng*')","OneProng"), # 22
-                mksel(["hltHpsOverlapFilterIsoMu24*DitauWPDeepTauPFTau35Monitoring","hltSinglePFJet30PNetTauhTag*WPL2MuXXTauYY"],"DiTau Monitoring"), # 23
-                mksel("filter('*OverlapFilter*')","OverlapFilter"), # 24
-                mksel(["hltHpsOverlapFilterIsoMu24*DeepTauPFTau20","hltSinglePFJet20PNetTauhTag*VBFDiTau*L2Tau"],"VBF DiTau monitoring"), # 25
-                mksel(["hltHpsOverlapFilterIsoMu24*SingleTauWPDeepTauPFTau180L1Seeded","hltSinglePFJet130PNetTauhTag*WPL2Mu22Tau40"],"SingleTau Monitoring"), # 26
-                mksel(["*L1HLTMatched*", "*L1Seeded"],"MatchL1HLT"), # 27
-                mksel("filter('*Hps*')","HPS"), # 28
-                mksel("filter('*SinglePFTau*')","single PF-tau inside filter"), # 29
-                mksel(["hltHpsSinglePFTau45*DitauWPDeepTauL1HLTMatchedSingleTauHLT","hltSinglePFJet45PNetTauhTagL2*VBFIsoTau*"],"VBF SingleTau"), # 30
+                # mksel("filter('*Loose*')","Loose"), # 0
+                mksel("filter('*Medium*')","Medium"), # 0
+                # mksel("filter('*Tight*')","Tight"), # 2
+                mksel("filter('*DeepTau*')","DeepTau no spec WP"), #1
+                # mksel("filter('*PNetTauhTag*')","PNet no specified WP"), # 4
+                # mksel("filter('*ChargedIso*')","ChargedIso"), # 5
+                # mksel("filter('*Dxy*')","Dxy"), # 6
+                # mksel("filter('*ETau*')","e-tau inside filter"), # 7
+                # mksel("filter('*MuTau*')","mu-tau inside filter"), # 8
+                # mksel(["hltSelectedPFTau180*SingleTauWPDeepTauL1HLTMatched","hltSinglePFJet130PNetTauhTag*WPL2SingleTau"],"Single Tau"), # 9
+                # mksel(["hltHpsDoublePFTau20*DeepTauDitauWPAgainstMuon","hltDoublePFJets20PNetTauhTagL2*DoubleTau*"],"VBF DiTau"), # 10
+                mksel(["hlt*DoublePFTau*","hltDoublePFJets30PNetTauhTag*WPL2DoubleTau"],"di-tau"), # 2
+                # mksel(["hltHpsOverlapFilterIsoEle*WPTightGsf*PFTau*","hltSinglePFJets30PNetTauhTag*WPMatchETauL1"],"e-tau"), # 12
+                # mksel(["hltHpsOverlapFilterIsoMu*PFTau*","hltSinglePFJets27PNetTauhTag*WPMatchMuTauL1"],"mu-tau"), # 13
+                # mksel(["hltHpsOverlapFilterDeepTauDoublePFTau*PFJet*","hltDoublePFJets26PNetTauhTagL2DoubleTau*Jet*"],"di-tau + PFJet"), # 14
+                # mksel("filter('hltHpsOverlapFilterDisplacedEle*DisplPFTau*')","e-tau displaced"), # 15
+                # mksel("filter('hltHpsOverlapFilterDisplacedMu*DisplPFTau*')","mu-tau displaced"), # 16
+                # mksel("filter('hlt*Double*ChargedIsoDisplPFTau*')","di-tau displaced"), # 17
+                # mksel("filter('*Monitoring')","Monitoring"), # 18
+                # mksel(["*MonitoringForVBFIsoTau","hltSinglePFJet45PNetTauhTagL2*VBFIsoTauMonitoring*"],"VBF SingleTau Monitoring"), # 19
+                # mksel(["hltHpsOverlapFilter*DeepTauPFTau*30Monitoring*","hltSinglePFJet26PNetTauhTag*L2Mu18TauYY*"],"DiTau+Jet Monitoring"), # 20
+                # mksel("filter('hltHpsOverlapFilterIsoMu*MediumChargedIsoDisplTau*')","Monitoring muTau displaced"), # 21
+                # mksel("filter('*OneProng*')","OneProng"), # 22
+                # mksel(["hltHpsOverlapFilterIsoMu24*DitauWPDeepTauPFTau35Monitoring","hltSinglePFJet30PNetTauhTag*WPL2MuXXTauYY"],"DiTau Monitoring"), # 23
+                # mksel("filter('*OverlapFilter*')","OverlapFilter"), # 24
+                # mksel(["hltHpsOverlapFilterIsoMu24*DeepTauPFTau20","hltSinglePFJet20PNetTauhTag*VBFDiTau*L2Tau"],"VBF DiTau monitoring"), # 25
+                # mksel(["hltHpsOverlapFilterIsoMu24*SingleTauWPDeepTauPFTau180L1Seeded","hltSinglePFJet130PNetTauhTag*WPL2Mu22Tau40"],"SingleTau Monitoring"), # 26
+                # mksel(["*L1HLTMatched*", "*L1Seeded"],"MatchL1HLT"), # 27
+                mksel("filter('*Hps*')","HPS"), # 3
+                # mksel("filter('*SinglePFTau*')","single PF-tau inside filter"), # 29
+                # mksel(["hltHpsSinglePFTau45*DitauWPDeepTauL1HLTMatchedSingleTauHLT","hltSinglePFJet45PNetTauhTagL2*VBFIsoTau*"],"VBF SingleTau"), # 30
             )
         ),
         BoostedTau = cms.PSet(
@@ -187,37 +187,41 @@ triggerObjectTable = triggerObjectTableProducer.clone(
             l2seed = cms.string("type(85) || type(86) || type(-99)"),  l2deltaR = cms.double(0.3),
             skipObjectsNotPassingQualityBits = cms.bool(True),
             qualityBits = cms.VPSet(
-                mksel(["hlt4PixelOnlyPFCentralJetTightIDPt20"]), # 0
-                mksel(["hlt3PixelOnlyPFCentralJetTightIDPt30"]), # 1
-                mksel(["hltPFJetFilterTwoC30"]), # 2
-                mksel(["hlt4PFCentralJetTightIDPt30"]), # 3
-                mksel(["hlt4PFCentralJetTightIDPt35"]), # 4
-                mksel(["hltQuadCentralJet30"]), # 5
-                mksel(["hlt2PixelOnlyPFCentralJetTightIDPt40"]), # 6
-                mksel(["hltL1sTripleJet1008572VBFIorHTTIorDoubleJetCIorSingleJet","hltL1sTripleJet1058576VBFIorHTTIorDoubleJetCIorSingleJet","hltL1sTripleJetVBFIorHTTIorSingleJet"]), # 7
-                mksel(["hlt3PFCentralJetTightIDPt40"]), # 8
-                mksel(["hlt3PFCentralJetTightIDPt45"]), # 9
-                mksel(["hltL1sQuadJetC60IorHTT380IorHTT280QuadJetIorHTT300QuadJet","hltL1sQuadJetC50to60IorHTT280to500IorHTT250to340QuadJet"]), # 10
-                mksel(["hltBTagCaloDeepCSVp17Double"]), # 11
-                mksel(["hltPFCentralJetLooseIDQuad30"]), # 12
-                mksel(["hlt1PFCentralJetLooseID75"]), # 13
-                mksel(["hlt2PFCentralJetLooseID60"]), # 14
-                mksel(["hlt3PFCentralJetLooseID45"]), # 15
-                mksel(["hlt4PFCentralJetLooseID40"]), # 16
-                mksel(["hltHpsOverlapFilterDeepTauDoublePFTau*PFJet*","hltHpsOverlapFilterDoublePNetTauh26PFJet*"],"(DiTau+Jet (Jet) Signal)"), # 17
-                mksel(["*CrossCleaned*MediumDeepTauDitauWPPFTau*","hltMatchedVBFTwoPFJets2CrossCleanedFrom*Double20PNetTauhTag*"],"(VBF DiTau Jets)"), # 18
-                mksel(["*CrossCleanedUsingDiJetCorrChecker*","hlt2PFJetsL1VBFDiJetIsoTauMatchedVBFLooseID*"],"(VBF SingleTau Jets)"), # 19
-                mksel(["hltHpsOverlapFilterDeepTauPFTau*PFJet*","hltHpsOverlapFilterIsoMu24SinglePFJet26PNetTauhTagPFJet*"],"Muon+Tau+Jet (Jet) Monitoring"), # 20
-                mksel(["hlt2PFCentralJetTightIDPt50"]), # 21
-                mksel(["hlt1PixelOnlyPFCentralJetTightIDPt60"]), # 22
-                mksel(["hlt1PFCentralJetTightIDPt70"]), # 23
-                mksel(["hltBTagPFDeepJet1p5Single"]), # 24
-                mksel(["hltBTagPFDeepJet4p5Triple"]), # 25
-                mksel(["hltBTagCentralJetPt35PFParticleNet2BTagSum0p65","hltBTagCentralJetPt30PFParticleNet2BTagSum0p65","hltPFJetTwoC30PFBTagParticleNet2BTagSum0p65","hltPFCentralJetPt30PNet2BTagMean0p55"]), # 26
-                mksel(["hlt2PixelOnlyPFCentralJetTightIDPt20","hlt1PixelOnlyPFCentralJetTightIDPt50"]), # 27
-                mksel(["hlt2PFCentralJetTightIDPt30","hltPF2CentralJetTightIDPt30"]), # 28
-                mksel(["hlt1PFCentralJetTightIDPt60"]), # 29
-                mksel(["hltPF2CentralJetPt30PNet2BTagMean0p50"]), # 30
+                mksel(["hltBTagPFPuppiDeepFlavour*Eta2p4TripleEta2p4"]), # 0
+                mksel(["hltPFPuppiCentralJetsQuad*HT*MaxEta2p4"]), # 1
+                mksel(["hlt*PFPuppiCentralJet*MaxEta2p4"]), # 2
+                mksel(["hltPFPuppiCentralJetQuad*MaxEta2p4"]), # 3
+                # mksel(["hlt4PixelOnlyPFCentralJetTightIDPt20"]), # 0
+                # mksel(["hlt3PixelOnlyPFCentralJetTightIDPt30"]), # 1
+                # mksel(["hltPFJetFilterTwoC30"]), # 2
+                # mksel(["hlt4PFCentralJetTightIDPt30"]), # 3
+                # mksel(["hlt4PFCentralJetTightIDPt35"]), # 4
+                # mksel(["hltQuadCentralJet30"]), # 5
+                # mksel(["hlt2PixelOnlyPFCentralJetTightIDPt40"]), # 6
+                # mksel(["hltL1sTripleJet1008572VBFIorHTTIorDoubleJetCIorSingleJet","hltL1sTripleJet1058576VBFIorHTTIorDoubleJetCIorSingleJet","hltL1sTripleJetVBFIorHTTIorSingleJet"]), # 7
+                # mksel(["hlt3PFCentralJetTightIDPt40"]), # 8
+                # mksel(["hlt3PFCentralJetTightIDPt45"]), # 9
+                # mksel(["hltL1sQuadJetC60IorHTT380IorHTT280QuadJetIorHTT300QuadJet","hltL1sQuadJetC50to60IorHTT280to500IorHTT250to340QuadJet"]), # 10
+                # mksel(["hltBTagCaloDeepCSVp17Double"]), # 11
+                # mksel(["hltPFCentralJetLooseIDQuad30"]), # 12
+                # mksel(["hlt1PFCentralJetLooseID75"]), # 13
+                # mksel(["hlt2PFCentralJetLooseID60"]), # 14
+                # mksel(["hlt3PFCentralJetLooseID45"]), # 15
+                # mksel(["hlt4PFCentralJetLooseID40"]), # 16
+                # mksel(["hltHpsOverlapFilterDeepTauDoublePFTau*PFJet*","hltHpsOverlapFilterDoublePNetTauh26PFJet*"],"(DiTau+Jet (Jet) Signal)"), # 17
+                # mksel(["*CrossCleaned*MediumDeepTauDitauWPPFTau*","hltMatchedVBFTwoPFJets2CrossCleanedFrom*Double20PNetTauhTag*"],"(VBF DiTau Jets)"), # 18
+                # mksel(["*CrossCleanedUsingDiJetCorrChecker*","hlt2PFJetsL1VBFDiJetIsoTauMatchedVBFLooseID*"],"(VBF SingleTau Jets)"), # 19
+                # mksel(["hltHpsOverlapFilterDeepTauPFTau*PFJet*","hltHpsOverlapFilterIsoMu24SinglePFJet26PNetTauhTagPFJet*"],"Muon+Tau+Jet (Jet) Monitoring"), # 20
+                # mksel(["hlt2PFCentralJetTightIDPt50"]), # 21
+                # mksel(["hlt1PixelOnlyPFCentralJetTightIDPt60"]), # 22
+                # mksel(["hlt1PFCentralJetTightIDPt70"]), # 23
+                # mksel(["hltBTagPFDeepJet1p5Single"]), # 24
+                # mksel(["hltBTagPFDeepJet4p5Triple"]), # 25
+                # mksel(["hltBTagCentralJetPt35PFParticleNet2BTagSum0p65","hltBTagCentralJetPt30PFParticleNet2BTagSum0p65","hltPFJetTwoC30PFBTagParticleNet2BTagSum0p65","hltPFCentralJetPt30PNet2BTagMean0p55"]), # 26
+                # mksel(["hlt2PixelOnlyPFCentralJetTightIDPt20","hlt1PixelOnlyPFCentralJetTightIDPt50"]), # 27
+                # mksel(["hlt2PFCentralJetTightIDPt30","hltPF2CentralJetTightIDPt30"]), # 28
+                # mksel(["hlt1PFCentralJetTightIDPt60"]), # 29
+                # mksel(["hltPF2CentralJetPt30PNet2BTagMean0p50"]), # 30
             ),
         ),
         FatJet = cms.PSet(
@@ -252,14 +256,15 @@ triggerObjectTable = triggerObjectTableProducer.clone(
             l1seed = cms.string("type(-89) && coll('L1HTT')"), l1deltaR = cms.double(9999),
             l1seed_2 = cms.string("type(-89) && coll('L1HTTHF')"), l1deltaR_2 = cms.double(9999),
             l2seed = cms.string("type(89) && coll('hltHtMhtJet30')"),  l2deltaR = cms.double(9999),
-            skipObjectsNotPassingQualityBits = cms.bool(True),
+            skipObjectsNotPassingQualityBits = cms.bool(False),
             qualityBits = cms.VPSet(
-                mksel(["hltL1sTripleJetVBFIorHTTIorDoubleJetCIorSingleJet"]),
-                mksel(["hltL1sQuadJetC50IorQuadJetC60IorHTT280IorHTT300IorHTT320IorTripleJet846848VBFIorTripleJet887256VBFIorTripleJet927664VBF","hltL1sQuadJetCIorTripleJetVBFIorHTT"]),
-                mksel(["hltL1sQuadJetC60IorHTT380IorHTT280QuadJetIorHTT300QuadJet","hltL1sQuadJetC50to60IorHTT280to500IorHTT250to340QuadJet"]),
-                mksel(["hltCaloQuadJet30HT300","hltCaloQuadJet30HT320"]),
-                mksel(["hltPFCentralJetsLooseIDQuad30HT300","hltPFCentralJetsLooseIDQuad30HT330"]),
-                mksel(["hltPFHT280Jet30"])
+                mksel(["hltPFPuppiCentralJetsQuad30HT*MaxEta2p4"]),
+                # mksel(["hltL1sTripleJetVBFIorHTTIorDoubleJetCIorSingleJet"]),
+                # mksel(["hltL1sQuadJetC50IorQuadJetC60IorHTT280IorHTT300IorHTT320IorTripleJet846848VBFIorTripleJet887256VBFIorTripleJet927664VBF","hltL1sQuadJetCIorTripleJetVBFIorHTT"]),
+                # mksel(["hltL1sQuadJetC60IorHTT380IorHTT280QuadJetIorHTT300QuadJet","hltL1sQuadJetC50to60IorHTT280to500IorHTT250to340QuadJet"]),
+                # mksel(["hltCaloQuadJet30HT300","hltCaloQuadJet30HT320"]),
+                # mksel(["hltPFCentralJetsLooseIDQuad30HT300","hltPFCentralJetsLooseIDQuad30HT330"]),
+                # mksel(["hltPFHT280Jet30"])
             ),
         ),
         MHT = cms.PSet(
