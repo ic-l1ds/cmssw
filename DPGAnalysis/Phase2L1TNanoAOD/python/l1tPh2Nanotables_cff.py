@@ -401,6 +401,8 @@ sc4NGJetTable = pfJetTable.clone(
         tau_nTagScore = Var('getTagScore("tau_n")', float),
         eTagScore = Var('getTagScore("e")', float),
         muTagScore = Var('getTagScore("mu")', float),
+        hwPt = Var("hwPt()", float),
+        ptCorrection = Var("getPtCorrection()", float),
     )
 )
 
